@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leon's Building Project Construction | Professional Contractors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bento-card:hover {
+            transform: scale(1.01);
+            filter: brightness(1.05);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#3b82f6 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-4 md:px-8 py-4">
+        <div class="max-w-7xl mx-auto glass-effect rounded-2xl border border-white/50 shadow-lg px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                <span class="text-lg md:text-xl font-extrabold tracking-tighter text-blue-800">
+                    Leon's <span class="text-slate-600">Building Project Construction</span>
+                </span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex space-x-8 font-medium items-center">
+                <a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-blue-700 transition">Home</a>
+                <a href="#services" class="hover:text-blue-700 transition nav-link">Services</a>
+                <a href="#projects" class="hover:text-blue-700 transition nav-link">Projects</a>
+                <a href="https://wa.me/27733026841" target="_blank" class="flex items-center gap-2 text-green-600 hover:text-green-700 font-bold transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Chat
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden">
+                <button id="menu-btn" class="text-slate-600 p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-effect rounded-2xl border border-white/50 shadow-xl p-6 space-y-4">
+            <a href="javascript:void(0)" onclick="showPage('home')" class="block text-lg font-medium">Home</a>
+            <a href="#services" class="block text-lg font-medium nav-link">Services</a>
+            <a href="#projects" class="block text-lg font-medium nav-link">Projects</a>
+            <a href="https://wa.me/27733026841" target="_blank" class="block text-lg font-bold text-green-600">WhatsApp Us</a>
+        </div>
+    </nav>
+
+    <!-- MAIN PAGE WRAPPER -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-pattern min-h-screen flex items-center pt-24 px-4 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 w-full">
+                <div class="lg:col-span-7 flex flex-col justify-center text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-widest mb-6 w-fit">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                        </span>
+                        Available for New Projects
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-[1.1] mb-6">
+                        Building the <span class="text-blue-600">Future</span> with Precision.
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-xl leading-relaxed">
+                        Quality craftsmanship in every brick. From luxury residential builds to modern renovations, Leon's brings your vision to life across Gauteng.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-blue-800 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-blue-900 transition-all shadow-xl shadow-blue-200">
+                            View Our Work
+                        </a>
+                        <a href="#contact" class="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all">
+                            Request a Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Bento Visual -->
+                <div class="lg:col-span-5 grid grid-cols-2 grid-rows-2 gap-4 h-[500px]">
+                    <div class="bento-card rounded-3xl col-span-1 row-span-2">
+                        <!-- IMAGE REPLACEMENT (HERO LARGE) -->
+                        <img src="images/Hero.jpeg" class="w-full h-full object-cover" alt="Construction Site">
+                    </div>
+                    <div class="bento-card rounded-3xl col-span-1 row-span-1 bg-blue-600 p-6 flex flex-col justify-end text-white">
+                        <div class="text-4xl font-black">15+</div>
+                        <div class="text-sm font-medium opacity-80 uppercase tracking-widest">Years of Excellence</div>
+                    </div>
+                    <div class="bento-card rounded-3xl col-span-1 row-span-1">
+                        <!-- IMAGE REPLACEMENT (HERO SMALL) -->
+                        <img src="images/1.jpeg  " class="w-full h-full object-cover" alt="Modern Home">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Portfolio Showcase -->
+        <section id="projects" class="py-24 px-4 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <h2 class="text-blue-600 font-extrabold uppercase tracking-widest text-sm mb-4">The Portfolio</h2>
+                        <h3 class="text-4xl md:text-5xl font-black text-slate-900">Showcasing our finest built projects.</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4 h-auto md:h-[800px]">
+                    <div class="bento-card rounded-3xl md:col-span-2 md:row-span-2 group">
+                        <!-- IMAGE REPLACEMENT (PORTFOLIO MAIN) -->
+                        <img src="images/WhatsApp Image 2026-01-20 at 18.41.49.jpeg" class="w-full h-full object-cover" alt="Luxury Villa">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white">
+                                <h4 class="text-2xl font-bold">Luxury Residential Estate</h4>
+                                <p class="text-slate-300">Full Structural Build & Design</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bento-card rounded-3xl md:col-span-2 md:row-span-1 group">
+                        <!-- IMAGE REPLACEMENT (PORTFOLIO TILE 2) -->
+                        <img src="images/WhatsApp Image 2026-01-20 at 18.42.02.jpeg" class="w-full h-full object-cover" alt="Modern Kitchen">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white">
+                                <h4 class="text-xl font-bold">Bespoke Kitchen Renovation</h4>
+                                <p class="text-slate-300">Modern Finishes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card rounded-3xl md:col-span-1 md:row-span-1 group">
+                        <!-- IMAGE REPLACEMENT (PORTFOLIO TILE 3) -->
+                        <img src="images/WhatsApp Image 2026-01-20 at 18.41.37.jpeg" class="w-full h-full object-cover" alt="Commercial Office">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div class="text-white">
+                                <h4 class="text-lg font-bold">Office Fit-outs</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card rounded-3xl md:col-span-1 md:row-span-1 bg-slate-900 p-8 flex flex-col justify-center items-center text-center group">
+                        <div class="text-blue-500 mb-4 text-3xl transition-transform group-hover:scale-110">
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-xl mb-2">Your Project Next?</h4>
+                        <p class="text-slate-400 text-sm mb-6">Let's build something incredible together.</p>
+                        <a href="#contact" class="text-blue-400 font-bold hover:underline">Start Now →</a>
+                    </div>
+                </div>
+
+                <!-- EXPLORE OUR WORK BUTTON -->
+                <div class="mt-12 text-center">
+                    <button onclick="showPage('gallery')" class="inline-flex items-center gap-3 bg-slate-900 text-white px-10 py-5 rounded-2xl font-extrabold text-lg hover:bg-blue-800 transition-all shadow-xl hover:shadow-blue-200">
+                        Explore our work <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 px-4 bg-slate-50">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-blue-600 font-extrabold uppercase tracking-widest text-sm mb-4">Core Services</h2>
+                    <h3 class="text-4xl md:text-5xl font-black text-slate-900">Professional Building Solutions</h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-10 rounded-3xl bento-card border border-slate-100 shadow-sm">
+                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-8 text-blue-700 text-3xl">
+                            <i class="fa-solid fa-house-chimney"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">New Builds</h4>
+                        <p class="text-slate-600 leading-relaxed">Turn-key residential construction from foundation to final paint. We handle garages, cottages, and full estates.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-3xl bento-card border border-slate-100 shadow-sm">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-8 text-indigo-700 text-3xl">
+                            <i class="fa-solid fa-paint-roller"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Renovations</h4>
+                        <p class="text-slate-600 leading-relaxed">High-end remodeling for kitchens, bathrooms, and outdoor areas. Modernize your space with luxury finishes.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-3xl bento-card border border-slate-100 shadow-sm">
+                        <div class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mb-8 text-slate-700 text-3xl">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Management</h4>
+                        <p class="text-slate-600 leading-relaxed">Professional site supervision and project management to ensure timelines and budgets are strictly met.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Quote Section -->
+        <section id="contact" class="py-24 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Info Bento Tile -->
+                    <div class="bg-blue-900 rounded-[40px] p-12 text-white flex flex-col justify-between overflow-hidden relative">
+                        <div class="relative z-10">
+                            <h3 class="text-4xl md:text-5xl font-black mb-6">Ready to build your dream?</h3>
+                            <p class="text-blue-100 text-lg mb-12">Contact us directly for an on-site assessment and professional project planning.</p>
+                            
+                            <div class="space-y-8">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-blue-300 text-sm font-bold uppercase tracking-wider">Direct Call</p>
+                                        <a href="tel:+27733026841" class="text-2xl font-bold hover:text-blue-200 transition">073 302 6841</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-blue-300 text-sm font-bold uppercase tracking-wider">Email Us</p>
+                                        <a href="mailto:info@leonsbuilding.co.za" class="font-bold text-xl md:text-2xl hover:text-blue-200 transition">info@leonsbuilding.co.za</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-blue-300 text-sm font-bold uppercase tracking-wider">Our Reach</p>
+                                        <p class="text-2xl font-bold">Gauteng, Daveyton, South Africa</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-10 -right-10 opacity-5 text-[200px] font-black pointer-events-none">LEON</div>
+                    </div>
+
+                    <!-- Form Bento Tile -->
+                    <div class="bg-white border border-slate-200 rounded-[40px] p-12 shadow-sm">
+                        <h4 class="text-2xl font-bold text-slate-900 mb-8">Request a Formal Quote</h4>
+                        <form id="quote-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Your Name</label>
+                                    <input id="name" type="text" required class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="Leon">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Phone Number</label>
+                                    <input id="phone" type="tel" required class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="012 345 6789">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email Address</label>
+                                <input id="email" type="email" required class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="name@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Project Category</label>
+                                <select id="type" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none">
+                                    <optgroup label="Main Construction">
+                                        <option>Residential New Build</option>
+                                        <option>Commercial Construction</option>
+                                        <option>Home Extension / Addition</option>
+                                        <option>Civil Works</option>
+                                    </optgroup>
+                                    <optgroup label="Renovations & Interiors">
+                                        <option>Modern Kitchen Remodel</option>
+                                        <option>Luxury Bathroom Fitting</option>
+                                        <option>Tiling & Flooring</option>
+                                        <option>Ceiling & Partitioning</option>
+                                    </optgroup>
+                                    <optgroup label="Specialized & Maintenance">
+                                        <option>Roofing & Waterproofing</option>
+                                        <option>Paving & External Works</option>
+                                        <option>Boundary Walls & Fencing</option>
+                                        <option>Plumbing & Electrical</option>
+                                        <option>Painting & Damp Proofing</option>
+                                        <option>General Maintenance</option>
+                                    </optgroup>
+                                    <optgroup label="Custom">
+                                        <option value="Custom Project">Other (Specify in details below)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Brief Project Details</label>
+                                <textarea id="details" rows="3" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-blue-500 transition-all" placeholder="Describe your vision or specify your custom project..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-800 text-white font-bold py-5 rounded-2xl hover:bg-blue-900 transition-all shadow-lg flex items-center justify-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i> Submit via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- EXTENDED GALLERY PAGE -->
+    <div id="gallery-page" class="hidden page-content min-h-screen pt-32 pb-24 px-4 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+                <div>
+                    <h2 class="text-blue-600 font-extrabold uppercase tracking-widest text-sm mb-4">Complete Showcase</h2>
+                    <h3 class="text-4xl md:text-5xl font-black text-slate-900">Project References</h3>
+                </div>
+                <button onclick="showPage('home')" class="bg-slate-200 text-slate-800 px-8 py-3 rounded-xl font-bold hover:bg-slate-300 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Ref 1 -->
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.1s;">
+                    <!-- IMAGE REPLACEMENT (GALLERY 1) -->
+                    <img src="images/IMG-20250512-WA0076.jpg" class="w-full h-64 object-cover" alt="Project">
+                    <div class="p-8">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold uppercase">New Build</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-2">The Nkosi Residence</h4>
+                        <p class="text-slate-500 mb-6 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Daveyton, Gauteng</p>
+                        <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Client Ref</p>
+                                <p class="font-bold text-slate-700">082 445 1290</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Ref 2 -->
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.2s;">
+                    <!-- IMAGE REPLACEMENT (GALLERY 2) -->
+                    <img src="images/wavy-black-white-.jpg" class="w-full h-64 object-cover" alt="Project">
+                    <div class="p-8">
+                        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-xs font-bold uppercase">Renovation</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-2">Modern Kitchen Suite</h4>
+                        <p class="text-slate-500 mb-6 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Benoni, Gauteng</p>
+                        <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Client Ref</p>
+                                <p class="font-bold text-slate-700">071 892 3341</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Ref 3 -->
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.3s;">
+                    <!-- IMAGE REPLACEMENT (GALLERY 3) -->
+                    <img src="images/IMG-20250528-WA0003.jpg" class="w-full h-64 object-cover" alt="Project">
+                    <div class="p-8">
+                        <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-xs font-bold uppercase">Civil Works</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-2">Daveyton Mall Additions</h4>
+                        <p class="text-slate-500 mb-6 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Daveyton CBD</p>
+                        <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Client Ref</p>
+                                <p class="font-bold text-slate-700">060 332 9901</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Ref 4 -->
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.4s;">
+                    <!-- IMAGE REPLACEMENT (GALLERY 4) -->
+                    <img src="images/IMG-20250528-WA0004.jpg" class="w-full h-64 object-cover" alt="Project">
+                    <div class="p-8">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold uppercase">Commercial</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-2">Office Park Tiling</h4>
+                        <p class="text-slate-500 mb-6 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Sandton, Johannesburg</p>
+                        <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Client Ref</p>
+                                <p class="font-bold text-slate-700">078 123 4567</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Ref 5 -->
+                <div class="bg-white rounded-[32px] overflow-hidden shadow-sm border border-slate-100 fade-in" style="animation-delay: 0.5s;">
+                    <!-- IMAGE REPLACEMENT (GALLERY 5) -->
+                    <img src="images/IMG-20250512-WA0053.jpg" class="w-full h-64 object-cover" alt="Project">
+                    <div class="p-8">
+                        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-xs font-bold uppercase">Renovation</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-2">Cottage Development</h4>
+                        <p class="text-slate-500 mb-6 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Brakpan, East Rand</p>
+                        <div class="pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Client Ref</p>
+                                <p class="font-bold text-slate-700">083 555 1120</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Tile -->
+                <div class="bg-blue-800 rounded-[32px] overflow-hidden shadow-lg p-12 text-white flex flex-col justify-center text-center fade-in" style="animation-delay: 0.6s;">
+                    <h4 class="text-3xl font-black mb-4">Want more details?</h4>
+                    <p class="text-blue-100 mb-10 text-lg">We have hundreds of satisfied clients ready to vouch for our work.</p>
+                    <a href="https://wa.me/27733026841" target="_blank" class="bg-white text-blue-800 px-8 py-4 rounded-2xl font-black hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Chat with Leon
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <span class="text-3xl font-extrabold tracking-tighter mb-8 block">
+                    Leon's <span class="text-blue-500">Building Project Construction</span>
+                </span>
+                <p class="text-slate-500 max-w-sm leading-relaxed">Defining structural excellence with over 15 years of construction experience in the Gauteng region.</p>
+                <div class="flex gap-4 mt-8">
+                    <a href="https://wa.me/27733026841" target="_blank" class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:bg-green-600 hover:border-green-600 transition-all"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 transition-all"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:bg-pink-600 hover:border-pink-600 transition-all"><i class="fa-brands fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-slate-400 mb-8">Navigation</h5>
+                <ul class="space-y-4 font-medium">
+                    <li><a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-blue-500 transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-blue-500 transition nav-link">Services</a></li>
+                    <li><a href="#projects" class="hover:text-blue-500 transition nav-link">Projects</a></li>
+                    <li><a href="#contact" class="hover:text-blue-500 transition nav-link">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-slate-400 mb-8">Contact</h5>
+                <ul class="space-y-4 font-medium text-slate-300">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-blue-500"></i> 073 302 6841</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-blue-500"></i> info@leonsbuilding.co.za</li>
+                    <li class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-green-500"></i> 073 302 6841</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-blue-500"></i> Gauteng, Daveyton, South Africa</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 pt-12 border-t border-slate-900 text-center text-slate-600 text-sm">
+            <p>&copy; 2026 Leon's Building Project Construction. Crafted for Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="modal" class="fixed inset-0 bg-slate-900/80 z-[100] hidden items-center justify-center px-4 backdrop-blur-sm">
+        <div class="bg-white p-10 rounded-[40px] max-w-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-3xl">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h4 class="text-2xl font-black mb-2">Opening WhatsApp</h4>
+            <p class="text-slate-500 mb-8">Redirecting you to send your quote request. Please confirm the message in your app.</p>
+            <button onclick="toggleModal(false)" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function showPage(pageId) {
+            const home = document.getElementById('home-page');
+            const gallery = document.getElementById('gallery-page');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (pageId === 'gallery') {
+                home.classList.add('hidden');
+                gallery.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            } else {
+                home.classList.remove('hidden');
+                gallery.classList.add('hidden');
+                // If it's the home page, wait a tiny bit then scroll to top if needed
+            }
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Toggle Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu/Handle Nav on page links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                showPage('home'); // Ensure we are on home to see anchors
+            });
+        });
+
+        // Form Submission Logic
+        const form = document.getElementById('quote-form');
+        const modal = document.getElementById('modal');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const type = document.getElementById('type').value;
+            const details = document.getElementById('details').value;
+
+            const message = `*Quote Request - Leon's Building*%0A%0A`  +
+                            `*Client:* ${name}%0A`  +
+                            `*Email:* ${email}%0A`  +
+                            `*Phone:* ${phone}%0A`  +
+                            `*Project Type:* ${type}%0A`  +
+                            `*Details:* ${details}` ;
+
+            toggleModal(true);
+            
+            setTimeout(() => {
+                window.open(`https://wa.me/27733026841?text=${message}` , '_blank');
+                toggleModal(false);
+                form.reset();
+            }, 1200);
+        });
+
+        function toggleModal(show) {
+            if(show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+</html>
